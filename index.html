@@ -1,1 +1,532 @@
-<p>nothing here yet cos I'm just soooo lazy uwahh... 🥺🥺 Please wait for me to finish it nghhh.... </p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>my site</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍀</text></svg>">
+<style>
+  :root {
+    /* Palette: greyscale (black, white and greys) */
+    --k900: #000000;   /* black */
+    --k700: #3a3a3a;   /* dark grey */
+    --k300: #c4c4c4;   /* light greys */
+    --k200: #dddddd;
+    --k100: #efefef;
+    --g700: #4a4a4a;   /* deep grey */
+    --g500: #7a7a7a;   /* mid grey */
+
+    /* Page background: dark with little dots (use #000000 for pure black) */
+    --bg: #1a1a1a;
+    --dots: rgba(255, 255, 255, .14);
+
+    /* Change this one line to switch fonts, e.g. "Courier New", monospace */
+    --font: Tahoma, Verdana, Geneva, sans-serif;
+
+    /* little clovers */
+    --clover-faint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='%23000000' fill-opacity='.13'%3E%3Ccircle cx='14' cy='9.5' r='4'/%3E%3Ccircle cx='14' cy='18.5' r='4'/%3E%3Ccircle cx='9.5' cy='14' r='4'/%3E%3Ccircle cx='18.5' cy='14' r='4'/%3E%3C/g%3E%3C/svg%3E");
+    --clover-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cg fill='%23D4D4D4'%3E%3Ccircle cx='14' cy='9.5' r='4.5'/%3E%3Ccircle cx='14' cy='18.5' r='4.5'/%3E%3Ccircle cx='9.5' cy='14' r='4.5'/%3E%3Ccircle cx='18.5' cy='14' r='4.5'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  body {
+    margin: 0;
+    padding: 24px 16px 48px;
+    overflow-x: hidden; /* the page only scrolls up and down */
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--dots) 1.2px, transparent 1.7px);
+    background-size: 22px 22px;
+    color: var(--k900);
+    font: 400 13px/1.35 var(--font);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  a { color: var(--k700); }
+  a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 3px solid var(--k900); outline-offset: 2px;
+  }
+
+  /* The layout is a fixed width so it always matches your sketch.
+     On narrower screens it shrinks to fit (see the script at the bottom)
+     and the page scrolls up and down. */
+  .fit { margin: 0 auto; width: 828px; }
+  .page { width: 828px; padding: 12px; transform-origin: top left; }
+
+  /* ---------- Outer frame ---------- */
+  .frame {
+    position: relative;
+    display: grid; gap: 10px;
+    width: 100%;
+    padding: 12px;
+    border: 10px solid transparent;
+    border-radius: 22px;
+    background:
+      var(--clover-faint) padding-box,
+      linear-gradient(180deg, #9a9a9a 0%, #767676 100%) padding-box,
+      linear-gradient(rgba(110, 110, 110, .55) 50%, transparent 50%) border-box,
+      linear-gradient(90deg, rgba(110, 110, 110, .55) 50%, transparent 50%) border-box,
+      var(--k200);
+    background-size: 28px 28px, auto, 20px 20px, 20px 20px, auto;
+    box-shadow: 0 0 0 3px var(--k700), inset 0 0 0 3px var(--k900);
+  }
+  .frame::before { /* beaded outer ring */
+    content: ""; position: absolute; inset: -11px;
+    border: 5px dotted var(--g500); border-radius: 32px;
+    pointer-events: none;
+  }
+  .spark {
+    position: absolute; width: 20px; height: 20px; pointer-events: none;
+    background: var(--clover-light) center / contain no-repeat;
+  }
+  .s1 { top: -17px; left: 36px; }
+  .s2 { top: -15px; right: 52px; width: 16px; height: 16px; }
+  .s3 { bottom: -16px; left: 70px; width: 16px; height: 16px; }
+  .s4 { bottom: -18px; right: 34px; width: 22px; height: 22px; }
+
+  .row { display: grid; gap: 10px; grid-template-rows: minmax(0, 1fr); }
+  .row > * { min-width: 0; }
+
+  /* ---------- Image slots ---------- */
+  .slot {
+    position: relative;
+    display: grid; place-items: center; text-align: center;
+    background: var(--k200); color: var(--g700);
+    font-size: 12px; line-height: 1.3;
+    border-radius: 8px; overflow: hidden;
+  }
+  .slot.ok .lbl { visibility: hidden; }
+  .slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .slot::after { /* picture-frame edge over the image */
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    box-shadow: inset 0 0 0 3px var(--k700), inset 0 0 0 6px var(--k100), inset 0 0 0 7px var(--k300);
+  }
+  .slot1 { width: 290px; height: 380px; }
+  .slot3 { width: 180px; height: 100px; }
+  .slot4 { width: 300px; height: 340px; }
+  .slot5 { width: 760px; height: 84px; }
+
+  /* ---------- Panels ---------- */
+  .panel {
+    background: linear-gradient(180deg, #f8f8f8, #e2e2e2);
+    border: 2px solid var(--k700);
+    border-radius: 10px;
+    box-shadow: 3px 3px 0 var(--k700), inset 0 0 0 3px var(--k100), inset 0 0 0 4px var(--k300);
+    overflow: hidden;
+  }
+  .bar {
+    background: linear-gradient(180deg, #7a7a7a 0%, #4a4a4a 45%, #2a2a2a 100%);
+    color: var(--k100);
+    padding: 3px 10px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, .4);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28);
+    border-bottom: 2px dotted var(--k300);
+  }
+
+  .scroll {
+    overflow-y: auto; padding: 6px 10px;
+    scrollbar-width: thin; scrollbar-color: var(--g700) var(--k200);
+  }
+  .scroll::-webkit-scrollbar { width: 14px; }
+  .scroll::-webkit-scrollbar-track { background: var(--k200); border-left: 2px solid var(--g700); }
+  .scroll::-webkit-scrollbar-thumb { background: var(--g700); border: 2px solid var(--k200); }
+  .scroll p { margin: 0 0 8px; }
+
+  /* notebook paper */
+  .lined {
+    line-height: 18px;
+    background-color: #f8f8f8;
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 17px, rgba(58, 58, 58, .22) 17px, rgba(58, 58, 58, .22) 18px);
+    background-attachment: local;
+    background-origin: content-box;
+  }
+  .lined p { margin: 0; }
+
+  /* beveled buttons */
+  .pager button, .chat-form button {
+    font: inherit; font-size: 12px; font-weight: 700; color: var(--k900); cursor: pointer;
+    background: linear-gradient(180deg, #f3f3f4, #c4c6c8);
+    border: 2px solid var(--k700); border-radius: 8px;
+    box-shadow: 0 2px 0 var(--k700), inset 0 1px 0 #fff;
+    text-transform: uppercase; letter-spacing: .05em;
+  }
+  .pager button:hover, .chat-form button:hover {
+    background: linear-gradient(180deg, #5a5a5a, #222222); color: var(--k100);
+  }
+  .pager button:active, .chat-form button:active { transform: translateY(2px); box-shadow: none; }
+
+  /* ---------- Row 1: img1 | infobox | stamps ---------- */
+  .row1 { grid-template-columns: 290px 1fr 110px; height: 380px; }
+  .main-col { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+  .hint { /* dark bar */
+    background: linear-gradient(180deg, #5b5b5b 0%, #3a3a3a 55%, #1c1c1c 100%);
+    color: var(--k100);
+    padding: 3px 10px; border: 2px solid var(--k900); border-radius: 10px;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, .45);
+    box-shadow: 3px 3px 0 var(--k700), inset 0 1px 0 rgba(255, 255, 255, .22);
+  }
+  .pager { display: flex; justify-content: flex-end; gap: 8px; margin-right: 3px; }
+  .pager button { padding: 0 12px; }
+  .about { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .about .scroll {
+    flex: 1; min-height: 0; margin: 6px; padding: 4px 8px;
+    border: 2px dashed var(--g500); border-radius: 8px;
+  }
+
+  /* ---------- Stamps (top right, each stamp is 99 x 56) ---------- */
+  .stamps { display: flex; flex-direction: column; }
+  .stamp-list {
+    flex: 1; min-height: 0; padding: 4px 3px; gap: 6px;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-evenly;
+    overflow-y: auto; scrollbar-width: none;
+  }
+  .stamp-list::-webkit-scrollbar { display: none; }
+  .stamp {
+    position: relative; flex: none; width: 99px; height: 56px;
+    display: grid; place-items: center; text-align: center;
+    background: var(--k200); color: var(--g700);
+    font-size: 10px; line-height: 1.2;
+    border-radius: 3px; overflow: hidden;
+  }
+  .stamp.ok .lbl { visibility: hidden; }
+  .stamp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* ---------- Row 2: img3 | extra info ---------- */
+  .row2 { grid-template-columns: 180px 1fr; height: 100px; }
+  .extra { display: flex; flex-direction: column; }
+  .extra .scroll { flex: 1; min-height: 0; }
+
+  /* ---------- Row 3: chatbox | img4 ---------- */
+  .row3 { grid-template-columns: 1fr 300px; height: 340px; }
+  .chat { display: flex; flex-direction: column; }
+  .chat-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 8px; }
+  .chat-body iframe { width: 100% !important; border: 0; display: block; } /* for a Cbox embed */
+  .chat-body #cboxdiv { width: 100% !important; }
+  .chat-log { flex: 1; min-height: 0; border: 2px dotted var(--g700); border-radius: 12px; background: #f8f8f8; }
+  .msg { padding: 2px 0; border-bottom: 1px dotted var(--k300); overflow-wrap: anywhere; }
+  .msg:last-child { border-bottom: 0; }
+  .who { color: var(--g700); font-weight: 700; }
+  .who::before { content: "\00bb\00a0"; font-weight: 400; color: var(--g500); }
+  .when { color: var(--k700); font-size: 10px; margin-left: 6px; }
+  .empty { color: var(--k700); }
+  .chat-form { display: grid; grid-template-columns: 90px 1fr auto; gap: 6px; }
+  .chat-form input {
+    min-width: 0; font: inherit; color: var(--k900);
+    background: #f8f8f8; border: 2px solid var(--k700); border-radius: 8px; padding: 3px 8px;
+  }
+  .chat-form button { padding: 3px 12px; }
+
+  /* ---------- Row 4: timebox ---------- */
+  .row4 { grid-template-columns: 1fr; height: 156px; }
+  .timebox { display: flex; flex-direction: column; }
+  .tb-body { flex: 1; min-height: 0; display: flex; gap: 10px; padding: 8px; }
+  .slot6 { width: 150px; flex: none; }
+  .slot6::after { display: none; } /* no frame around img6 */
+  .tb-text { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .tb-top { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .tb-clock { font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: .02em; }
+  .tb-zone { display: block; margin-top: 6px; font-size: 11px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--k700); }
+  .tb-status {
+    display: inline-flex; align-items: center; gap: 8px; padding: 3px 14px;
+    font-weight: 700;
+    background: linear-gradient(180deg, #f8f8f8, #d8d8d8);
+    border: 2px solid var(--k700); border-radius: 999px;
+    box-shadow: 0 2px 0 var(--k700), inset 0 1px 0 #fff;
+  }
+  .tb-dot { width: 11px; height: 11px; flex: none; border-radius: 50%; border: 2px solid var(--k900); background: #fff; }
+  .tb-status[data-state="occupied"] .tb-dot { background: var(--g500); }
+  .tb-status[data-state="sleeping"] .tb-dot { background: var(--k900); }
+
+  /* ---------- Row 5: img5 ---------- */
+  .row5 { grid-template-columns: 1fr; height: 84px; }
+</style>
+</head>
+<body>
+<div class="fit" id="fit">
+<div class="page" id="page">
+<div class="frame">
+  <span class="spark s1" aria-hidden="true"></span>
+  <span class="spark s2" aria-hidden="true"></span>
+  <span class="spark s3" aria-hidden="true"></span>
+  <span class="spark s4" aria-hidden="true"></span>
+
+  <!--
+    IMAGES: upload img1.png, img3.png, img4.png, img5.png, img6.png and stamp1.png to stamp5.png to your
+    Neocities folder (same folder as this page) and they appear automatically. If yours are .jpg or
+    .gif, change the file type inside src="..." for that slot.
+    Sizes: img1 290x380, img3 180x100, img4 300x340, img5 760x84, img6 150x112, each stamp 99x56.
+  -->
+
+  <!-- ROW 1: img1 | infobox | stamps -->
+  <div class="row row1">
+    <div class="slot slot1"><span class="lbl">img1<br>290 × 380</span><img src="img1.png" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div>
+
+    <div class="main-col">
+      <div class="hint" id="hint">&gt; try clicking “next”...</div>
+      <div class="pager"><button type="button" id="back">&lt; back</button><button type="button" id="next">next &gt;</button></div>
+
+      <section class="panel about" aria-label="Infobox">
+        <div class="bar">Infobox</div>
+        <div class="scroll lined" id="about-scroll">
+          <div class="about-page">
+            <p>&gt; text text text text text text text text text text text text</p>
+            <p>&gt; text text text text text text text text text text text text</p>
+            <p>&gt; text text text text text text text text text text text text</p>
+            <p>&gt; text text text text text text text text text text text text</p>
+            <p>&gt; text text text text text text text text text text text text</p>
+            <p>&gt; text text text text text text text text text text text text</p>
+            <p>&gt; text text text text text text text text text text text text</p>
+            <p>&gt; text text text text text text text text text text text text</p>
+            <p>&gt; text text text text text text text text text text text text</p>
+          </div>
+          <div class="about-page" hidden>
+            <p>&gt; text text text text text text text text text text text text</p>
+            <p>&gt; text text text text text text text text text text text text</p>
+            <p>&gt; text text text text text text text text text text text text</p>
+            <p>&gt; text text text text text text text text text text text text</p>
+          </div>
+          <div class="about-page" hidden>
+            <p>&gt; text text text text text text text text text text text text</p>
+            <p>&gt; text text text text text text text text text text text text</p>
+            <p>&gt; text text text text text text text text text text text text</p>
+            <p>&gt; text text text text text text text text text text text text</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel stamps" aria-label="Stamps">
+      <div class="stamp-list">
+        <!-- Each stamp is 99 x 56. To add more, copy one line and change the number
+             (stamp6.png ...). Extra stamps scroll inside the box. -->
+        <div class="stamp"><span class="lbl">stamp1<br>99 × 56</span><img src="stamp1.png" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div>
+        <div class="stamp"><span class="lbl">stamp2<br>99 × 56</span><img src="stamp2.png" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div>
+        <div class="stamp"><span class="lbl">stamp3<br>99 × 56</span><img src="stamp3.png" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div>
+        <div class="stamp"><span class="lbl">stamp4<br>99 × 56</span><img src="stamp4.png" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div>
+        <div class="stamp"><span class="lbl">stamp5<br>99 × 56</span><img src="stamp5.png" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ROW 2: img3 | extra info -->
+  <div class="row row2">
+    <div class="slot slot3"><span class="lbl">img3<br>180 × 100</span><img src="img3.png" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div>
+    <section class="panel extra" aria-label="Extra info">
+      <div class="bar">Extra info</div>
+      <div class="scroll lined">
+        <p>&gt; text text text text text text text text text text text text text text</p>
+        <p>&gt; text text text text text text text text text text text text text text</p>
+        <p>&gt; text text text text text text text text text text text text text text</p>
+        <p>&gt; text text text text text text text text text text text text text text</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ROW 3: chatbox | img4 -->
+  <div class="row row3">
+    <section class="panel chat" aria-label="Chatbox">
+      <div class="bar">Chatbox</div>
+      <!--
+        This chatbox saves messages in each visitor's own browser, so visitors only see their own messages.
+        For a real shared chat, replace everything inside the .chat-body div with an embed code from a
+        service like Cbox (cbox.ws). The CSS above already stretches a Cbox embed to fit this box.
+      -->
+      <div class="chat-body">
+        <div class="scroll chat-log" id="chat-log" role="log" aria-live="polite"></div>
+        <form class="chat-form" id="chat-form" autocomplete="off">
+          <input name="name" type="text" maxlength="16" placeholder="name" aria-label="Your name">
+          <input name="text" type="text" maxlength="200" placeholder="message" aria-label="Message" required>
+          <button type="submit">send</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="slot slot4"><span class="lbl">img4<br>300 × 340</span><img src="img4.png" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div>
+  </div>
+
+  <!-- ROW 4: timebox (image on the left, time + status on the right) -->
+  <div class="row row4">
+    <section class="panel timebox" aria-label="Timebox">
+      <div class="bar">Timebox</div>
+      <div class="tb-body">
+        <div class="slot slot6"><span class="lbl">img6<br>150 × 112</span><img src="img6.png" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div>
+        <div class="tb-text">
+          <div class="tb-top">
+            <div class="tb-clock"><span id="tb-time">--:--</span><span class="tb-zone" id="tb-zone">local time</span></div>
+            <div class="tb-status" id="tb-status" data-state="free"><span class="tb-dot" aria-hidden="true"></span><span id="tb-msg">checking the time...</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ROW 5: img5 -->
+  <div class="row row5">
+    <div class="slot slot5"><span class="lbl">img5<br>760 × 84</span><img src="img5.png" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div>
+  </div>
+
+</div>
+</div>
+</div>
+
+<script>
+  // Shrinks the whole layout to fit narrow screens (no sideways scrolling)
+  (function () {
+    var W = 828, wrap = document.getElementById("fit"), page = document.getElementById("page");
+    function fit() {
+      var avail = document.documentElement.clientWidth - 32;
+      var s = Math.min(1, avail / W);
+      page.style.transform = s < 1 ? "scale(" + s + ")" : "none";
+      wrap.style.width = (W * s) + "px";
+      wrap.style.height = (page.offsetHeight * s) + "px";
+    }
+    fit();
+    window.addEventListener("resize", fit);
+    window.addEventListener("load", fit);
+  })();
+
+  // "Back / next" pager for the infobox
+  (function () {
+    var pages = document.querySelectorAll(".about-page");
+    var hint = document.getElementById("hint");
+    var box = document.getElementById("about-scroll");
+    var i = 0;
+    function show(n) {
+      i = (n + pages.length) % pages.length;
+      for (var k = 0; k < pages.length; k++) pages[k].hidden = (k !== i);
+      hint.textContent = "> page " + (i + 1) + " of " + pages.length;
+      box.scrollTop = 0;
+    }
+    document.getElementById("next").addEventListener("click", function () { show(i + 1); });
+    document.getElementById("back").addEventListener("click", function () { show(i - 1); });
+  })();
+
+  // Timebox: local time + what you're doing right now
+  (function () {
+    /*TB-LOGIC-START*/
+    var NAME = "Picardy";
+    var TZ = "Asia/Shanghai";            // any timezone name, e.g. "Europe/Zagreb"
+    var TZ_LABEL = "Shanghai (UTC+8)";
+    var FALLBACK_OFFSET_HOURS = 8;       // only used by very old browsers
+    var DEFAULT_STATE = "free";          // anything not listed below
+    var TEXT = { free: "is free!", occupied: "is occupied", sleeping: "is sleeping" };
+
+    // Times are 24-hour: [start, end, state]. A block that ends earlier than it starts runs past midnight.
+    var WEEKDAYS = [                     // Mon-Fri
+      ["06:30", "11:00", "occupied"],
+      ["11:05", "13:25", "free"],
+      ["13:30", "17:00", "occupied"],
+      ["17:05", "17:55", "free"],
+      ["18:00", "19:00", "occupied"],
+      ["19:05", "20:30", "free"],
+      ["21:30", "06:05", "sleeping"]
+    ];
+    var WEEKEND = [                      // Sat-Sun
+      ["06:20", "11:00", "occupied"]
+    ];
+
+    var DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    function mins(hhmm) { var p = hhmm.split(":"); return (+p[0]) * 60 + (+p[1]); }
+    function table(day) { return day >= 5 ? WEEKEND : WEEKDAYS; }
+
+    function stateAt(day, t) {
+      var today = table(day), prev = table((day + 6) % 7), i, b, s, e;
+      for (i = 0; i < today.length; i++) {
+        b = today[i]; s = mins(b[0]); e = mins(b[1]);
+        if (s <= e ? (t >= s && t <= e) : (t >= s)) return b[2];
+      }
+      for (i = 0; i < prev.length; i++) {      // blocks that started yesterday evening
+        b = prev[i]; s = mins(b[0]); e = mins(b[1]);
+        if (s > e && t <= e) return b[2];
+      }
+      return DEFAULT_STATE;
+    }
+    /*TB-LOGIC-END*/
+
+    function fmt(m) {
+      var h = Math.floor(m / 60), mi = m % 60, ap = h >= 12 ? "PM" : "AM";
+      h = h % 12 || 12;
+      return h + ":" + (mi < 10 ? "0" : "") + mi + " " + ap;
+    }
+
+    function now() {
+      try {
+        var o = {};
+        new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" })
+          .formatToParts(new Date()).forEach(function (p) { o[p.type] = p.value; });
+        var d = DAYS.indexOf(o.weekday);
+        if (d < 0) throw new Error("day");
+        return { day: d, min: ((+o.hour) % 24) * 60 + (+o.minute) };
+      } catch (e) {
+        var u = new Date(Date.now() + FALLBACK_OFFSET_HOURS * 3600000);
+        return { day: (u.getUTCDay() + 6) % 7, min: u.getUTCHours() * 60 + u.getUTCMinutes() };
+      }
+    }
+
+    var timeEl = document.getElementById("tb-time");
+    var zoneEl = document.getElementById("tb-zone");
+    var statusEl = document.getElementById("tb-status");
+    var msgEl = document.getElementById("tb-msg");
+    if (!timeEl) return;
+
+    function update() {
+      var n = now(), st = stateAt(n.day, n.min);
+      timeEl.textContent = fmt(n.min);
+      zoneEl.textContent = DAYS[n.day] + " \u00b7 " + TZ_LABEL;
+      statusEl.setAttribute("data-state", st);
+      msgEl.textContent = NAME + " " + TEXT[st];
+    }
+
+    update();
+    setInterval(update, 10000);
+  })();
+
+  // Chatbox (messages stay in this visitor's browser only)
+  (function () {
+    var KEY = "chatbox-messages-site2", MAX = 50;
+    var log = document.getElementById("chat-log");
+    var form = document.getElementById("chat-form");
+    if (!log || !form) return; // e.g. after swapping in a Cbox embed
+    var msgs = [];
+    try { msgs = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { msgs = []; }
+
+    function render() {
+      log.textContent = "";
+      if (!msgs.length) {
+        var p = document.createElement("div");
+        p.className = "empty";
+        p.textContent = "no messages yet. type one below and press send.";
+        log.appendChild(p);
+        return;
+      }
+      msgs.forEach(function (m) {
+        var row = document.createElement("div"); row.className = "msg";
+        var who = document.createElement("span"); who.className = "who"; who.textContent = m.n + ":";
+        var txt = document.createElement("span"); txt.textContent = " " + m.t;
+        var when = document.createElement("span"); when.className = "when";
+        when.textContent = new Date(m.ts).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+        row.appendChild(who); row.appendChild(txt); row.appendChild(when);
+        log.appendChild(row);
+      });
+      log.scrollTop = log.scrollHeight;
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var text = form.elements.text.value.trim();
+      if (!text) return;
+      var name = form.elements.name.value.trim() || "anon";
+      msgs.push({ n: name, t: text, ts: Date.now() });
+      msgs = msgs.slice(-MAX);
+      try { localStorage.setItem(KEY, JSON.stringify(msgs)); } catch (err) {}
+      form.elements.text.value = "";
+      render();
+    });
+
+    render();
+  })();
+</script>
+</body>
+</html>
