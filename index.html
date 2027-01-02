@@ -1,9 +1,13 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Picardy's web</title>
-<link href="https://fonts.googleapis.com/css2?family=Delius+Swash+Caps&display=swap" rel="stylesheet"><style>
+
+<link href="https://fonts.googleapis.com/css2?family=Delius+Swash+Caps&display=swap" rel="stylesheet">
+
+<style>
 * {
   box-sizing: border-box;
   margin: 0;
@@ -127,32 +131,6 @@ img.missing {
 @keyframes idle {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-5px); }
-}
-
-/* EXPRESSION INDICATOR */
-
-.expression {
-  position: absolute;
-  top: -8px;
-  left: 0;
-  z-index: 3;
-  font-family: sans-serif;
-  font-size: 27px;
-  line-height: 1;
-  pointer-events: none;
-  transition: transform .2s;
-  animation: expressionPop .25s ease-out;
-}
-
-@keyframes expressionPop {
-  from {
-    transform: scale(.3);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
 }
 
 .sleeping .croatia {
@@ -450,77 +428,134 @@ img.missing {
     height: 80px;
   }
 }
-</style></head><body>
-<main class="card"><header class="row">
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+<header class="row">
   <span>∩︵∩ ♡</span>
   <span>----</span>
   <span>...</span>
-</header><div class="pics top-pics">
-  <img src="images/bunny-girl.png" alt="bunny girl">
-  <img src="images/heart-diagram.png" alt="heart diagram">
-</div><section class="info">
+</header>
+
+<div class="pics top-pics">
+  <img src="bunny-girl.png" alt="bunny girl">
+  <img src="heart-diagram.png" alt="heart diagram">
+</div>
+
+<section class="info">
   <div class="divider"></div>
   <p>Picardy - 🇪🇪🇨🇳 𓏼 Infp sx549</p>
   <p>˙. ...​</p>
   <p>...</p>
   <div class="divider"></div>
-</section><div class="row bottom-title">
+</section>
+
+<div class="row bottom-title">
   <span>....</span>
   <span>----</span>
   <span>૮ -ᆺ- ྀིა⌒)୭</span>
-</div><div class="wide">
-  <img src="images/bunny-banner.gif" alt="bunny banner">
-</div><!--...​--><section class="pet-game"><div class="pet-title"> Croatia ♡</div>
-<div class="pet-subtitle">don't abuse him, this is a wip so there may be flaws.</div><div class="pet-scene">  <div class="croatia-container" id="croatiaContainer"><img
-  src="images/croatia.png"
-  alt="Croatia"
-  class="croatia"
-  id="croatia"
->
+</div>
 
-<span class="expression" id="expression">♡</span>
-<span class="zzz">Zzz...</span>
+<div class="wide">
+  <img src="bunny-banner.gif" alt="bunny banner">
+</div>
 
-  </div>  <div class="visitors"><img src="images/serbia.png"
-  class="visitor"
-  id="serbia"
-  alt="Serbia">
+<section class="pet-game">
 
-<img src="images/albania.png"
-  class="visitor"
-  id="albania"
-  alt="Albania">
+<div class="pet-title">Croatia ♡</div>
+
+<div class="pet-subtitle">
+  don't abuse him, this is a wip so there may be flaws.
+</div>
+
+<div class="pet-scene">
+
+  <div class="croatia-container" id="croatiaContainer">
+
+    <img
+      src="croatia.png"
+      alt="Croatia"
+      class="croatia"
+      id="croatia"
+    >
+
+    <span class="zzz">Zzz...</span>
 
   </div>
-</div><div class="visitor-caption" id="visitorCaption">
+
+  <div class="visitors">
+
+    <img
+      src="serbia.png"
+      class="visitor"
+      id="serbia"
+      alt="Serbia"
+    >
+
+    <img
+      src="albania.png"
+      class="visitor"
+      id="albania"
+      alt="Albania"
+    >
+
+  </div>
+
+</div>
+
+<div class="visitor-caption" id="visitorCaption">
   Nobody is visiting right now.
-</div><button
-class="pet-button shoo-button"
-id="shooButton"
-onclick="shooSerbia()"
+</div>
 
-«»
-
-🇷🇸 SHOO SERBIA
+<button
+  class="pet-button shoo-button"
+  id="shooButton"
+  onclick="shooSerbia()"
+>
+  🇷🇸 SHOO SERBIA
 </button>
 
-<div class="mood" id="mood">Mood: Happy ♡</div><div class="pet-message" id="petMessage">
+<div class="mood" id="mood">Mood: Happy ♡</div>
+
+<div class="pet-message" id="petMessage">
   Croatia is waiting...
-</div><div class="meter-label">
+</div>
+
+<div class="meter-label">
   Hunger: <span id="hungerText">75%</span>
-</div><div class="meter">
+</div>
+
+<div class="meter">
   <div class="meter-fill" id="hungerBar"></div>
-</div><div class="pet-buttons"><button class="pet-button" onclick="petCroatia()">♡ PET</button>
+</div>
+
+<div class="pet-buttons">
+
+  <button class="pet-button" onclick="petCroatia()">♡ PET</button>
 
   <button class="pet-button food-button" onclick="feedCroatia('carrot')">
     🥕 CARROT
-  </button>  <button class="pet-button food-button" onclick="feedCroatia('apple')">
+  </button>
+
+  <button class="pet-button food-button" onclick="feedCroatia('apple')">
     🍎 APPLE
-  </button>  <button class="pet-button food-button" onclick="feedCroatia('fish')">
+  </button>
+
+  <button class="pet-button food-button" onclick="feedCroatia('fish')">
     🐟 FISH
-  </button>  <button class="pet-button bonk-button" onclick="bonkCroatia()">
+  </button>
+
+  <button class="pet-button bonk-button" onclick="bonkCroatia()">
     💥 BONK
-  </button></div><div class="pet-stats">
+  </button>
+
+</div>
+
+<div class="pet-stats">
   Pets: <span id="petCount">0</span> ♡
   <br>
   Carrots eaten: <span id="carrotCount">0</span>
@@ -530,7 +565,9 @@ onclick="shooSerbia()"
   Fish eaten: <span id="fishCount">0</span>
   <br>
   Bonks: <span id="bonkCount">0</span>
-</div><div class="food-collection">
+</div>
+
+<div class="food-collection">
   ♡ FOOD COLLECTION ♡
   <br>
   🥕 <span id="carrotCollection">0</span>
@@ -538,16 +575,58 @@ onclick="shooSerbia()"
   🍎 <span id="appleCollection">0</span>
   &nbsp;
   🐟 <span id="fishCollection">0</span>
-</div><div class="secret" id="secret">
-  SECRET UNLOCKED! 
+</div>
+
+<div class="secret" id="secret">
+  SECRET UNLOCKED!
   <br>
   100 PETS!!!
   <br>
   Croatia has officially declared you
   an honorary Croatian.
   🇭🇷♡
-</div><div class="pet-footer">☦</div></section>
-</main><script>
+</div>
+
+<div class="pet-footer">☦</div>
+
+</section>
+</main>
+
+<script>
+
+/* IMAGE FILES */
+
+const expressionImages = {
+  normal: "croatia.png",
+  happy: "croatia-happy.png",
+  angry: "croatia-angry.png"
+};
+
+function setCroatiaImage(expression) {
+  document.getElementById("croatia").src =
+    expressionImages[expression];
+}
+
+function restoreCroatiaImage() {
+
+  if (sleeping) {
+    setCroatiaImage("normal");
+    return;
+  }
+
+  if (document.getElementById("serbia").classList.contains("visible")) {
+    setCroatiaImage("angry");
+    return;
+  }
+
+  if (document.getElementById("albania").classList.contains("visible")) {
+    setCroatiaImage("happy");
+    return;
+  }
+
+  setCroatiaImage("normal");
+}
+
 
 /* SAVE DATA */
 
@@ -567,40 +646,6 @@ let idleTimer;
 let visitorLeaveTimer;
 let fightTimer;
 let expressionTimer;
-
-
-/* EXPRESSIONS */
-
-function setExpression(symbol) {
-  const expression = document.getElementById("expression");
-
-  expression.textContent = symbol;
-
-  // Restart the little pop animation.
-  expression.style.animation = "none";
-  void expression.offsetWidth;
-  expression.style.animation = "";
-}
-
-function restoreExpression() {
-
-  if (sleeping) {
-    setExpression("💤");
-    return;
-  }
-
-  if (document.getElementById("serbia").classList.contains("visible")) {
-    setExpression("💢");
-    return;
-  }
-
-  if (document.getElementById("albania").classList.contains("visible")) {
-    setExpression("💕");
-    return;
-  }
-
-  setExpression("♡");
-}
 
 
 /* REACTIONS */
@@ -674,7 +719,13 @@ function petCroatia() {
 
   pets++;
 
-  setExpression("♡");
+  if (!document.getElementById("serbia").classList.contains("visible")) {
+    setCroatiaImage(
+      document.getElementById("albania").classList.contains("visible")
+        ? "happy"
+        : "happy"
+    );
+  }
 
   document.getElementById("petMessage").textContent =
     randomItem(petReactions);
@@ -703,7 +754,9 @@ function feedCroatia(food) {
   if (food === "apple") apples++;
   if (food === "fish") fish++;
 
-  setExpression("♡");
+  if (!document.getElementById("serbia").classList.contains("visible")) {
+    setCroatiaImage("happy");
+  }
 
   document.getElementById("petMessage").textContent =
     randomItem(foodReactions[food]);
@@ -725,7 +778,7 @@ function bonkCroatia() {
 
   bonks++;
 
-  setExpression("💢");
+  setCroatiaImage("angry");
 
   clearTimeout(expressionTimer);
 
@@ -758,7 +811,7 @@ function bonkCroatia() {
   animate("💥", "💢", "‼️");
 
   expressionTimer = setTimeout(() => {
-    restoreExpression();
+    restoreCroatiaImage();
   }, 2500);
 
   update();
@@ -856,8 +909,6 @@ function sleepCroatia() {
   document.getElementById("croatiaContainer")
     .classList.add("sleeping");
 
-  setExpression("💤");
-
   document.getElementById("petMessage").textContent =
     "Croatia is sleeping... Zzz...";
 
@@ -872,7 +923,7 @@ function wakeCroatia() {
     .classList.remove("sleeping");
 
   resetIdle();
-  restoreExpression();
+  restoreCroatiaImage();
 }
 
 
@@ -913,7 +964,7 @@ function clearVisitor() {
   document.getElementById("visitorCaption").textContent =
     "Nobody is visiting right now.";
 
-  restoreExpression();
+  restoreCroatiaImage();
   updateMood();
 }
 
@@ -932,7 +983,7 @@ function serbiaVisits() {
   serbia.classList.add("visible");
   croatia.classList.add("angry");
 
-  setExpression("💢");
+  setCroatiaImage("angry");
 
   shooButton.classList.add("visible");
 
@@ -1011,7 +1062,7 @@ function startFight() {
   serbia.classList.remove("angry");
   serbia.classList.add("fighting");
 
-  setExpression("💢");
+  setCroatiaImage("angry");
 
   document.getElementById("petMessage").textContent =
     "OH NO. THEY'RE FIGHTING.";
@@ -1048,7 +1099,7 @@ function albaniaVisits() {
   albania.classList.add("visible", "cuddling");
   croatia.classList.add("cuddling");
 
-  setExpression("💕");
+  setCroatiaImage("happy");
 
   document.getElementById("petMessage").textContent =
     randomItem([
@@ -1136,5 +1187,7 @@ update();
 resetIdle();
 scheduleVisitor();
 
-</script></body>
+</script>
+
+</body>
 </html>
